@@ -21,19 +21,19 @@ wait(1.0);
 let img = shot();
 let m = ncc_match(img, "track_point", 440, 160, 500, 300);
 print(m);
-if m[2] < 0.5 {
+if m[2] < 0.4 {
     reset();
-} else if abs(m[0] - 632) < 2 && abs(m[1] - 307) < 2 {
+} else if abs(m[0] - 632) < 2 && abs(m[1] - 308) < 2 {
     run_combo("w1j4");
     lstick(-10000, 10000, 0.05);
     lstick(0, 10000, 0.2);
     lstick();
-} else if abs(m[0] - 639) < 2 && abs(m[1] - 318) < 2 {
+} else if abs(m[0] - 639) < 2 && abs(m[1] - 319) < 2 {
     run_combo("w1j2");
     lstick(10000, 10000, 0.05);
     lstick(0, 10000, 0.1);
     lstick();
-} else if abs(m[0] - 859) < 2 && abs(m[1] - 213) < 2 {
+} else if abs(m[0] - 859) < 2 && abs(m[1] - 214) < 2 {
     run_combo("w1j1");
     rstick(0, 20000, 0.2);
     rstick();
@@ -41,26 +41,26 @@ if m[2] < 0.5 {
     lstick(10000, 0, 0.5);
     click(B, 0.1, 0.4);
     lstick();
-} else if abs(m[0] - 662) < 2 && abs(m[1] - 226) < 2 {
+} else if abs(m[0] - 661) < 2 && abs(m[1] - 227) < 2 {
     run_combo("w2j5");
-    lstick(10000, 10000, 0.3);
+    lstick(12000, 20000, 0.6);
     lstick();
-} else if abs(m[0] - 634) < 2 && abs(m[1] - 299) < 2 {
+} else if abs(m[0] - 634) < 2 && abs(m[1] - 300) < 2 {
     run_combo("w1j5");
-} else if abs(m[0] - 635) < 2 && abs(m[1] - 302) < 2 {
+} else if abs(m[0] - 636) < 2 && abs(m[1] - 302) < 2 {
     run_combo("w1j3");
-} else if abs(m[0] - 666) < 2 && abs(m[1] - 359) < 2 {
+} else if abs(m[0] - 666) < 2 && abs(m[1] - 360) < 2 {
     run_combo("w1j2");
     lstick(10000, 10000, 0.5);
     lstick(0, 10000, 0.2);
     lstick();
-} else if abs(m[0] - 629) < 2 && abs(m[1] - 377) < 2 {
+} else if abs(m[0] - 629) < 2 && abs(m[1] - 378) < 2 {
     run_combo("w1j4w1");
-} else if abs(m[0] - 630) < 2 && abs(m[1] - 278) < 2 {
+} else if abs(m[0] - 629) < 2 && abs(m[1] - 279) < 2 {
     run_combo("w2j3w1");
     lstick(0, 10000, 0.2);
     lstick();
-} else if abs(m[0] - 586) < 2 && abs(m[1] - 399) < 2 {
+} else if abs(m[0] - 586) < 2 && abs(m[1] - 400) < 2 {
     run_combo("w1j3");
     lstick(-10000, 10000, 0.7);
     lstick();

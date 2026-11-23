@@ -6,7 +6,7 @@
 // }
 
 fn task_ended(img) {
-    pixel_like(img, 1000, 32, 0, 0, 0, 20)
+    pixel_like(img, 100, 32, 0, 0, 0, 20)
 }
 
 click(Y, 0.1, 4.0);
