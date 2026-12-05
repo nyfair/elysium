@@ -221,13 +221,13 @@ pub fn task_ended(img: Frame) -> Result<bool> {
     let img = &*k!(img);
     Ok(
         ((
-            pixel_like(img, 879, 654, 0, 0, 0, 2) ||
-            pixel_like(img, 880, 654, 0, 0, 0, 2) ||
-            pixel_like(img, 881, 654, 0, 0, 0, 2)
+            pixel_like(img, 879, 650, 0, 0, 0, 2) ||
+            pixel_like(img, 880, 650, 0, 0, 0, 2) ||
+            pixel_like(img, 881, 650, 0, 0, 0, 2)
         ) && (
-            pixel_like(img, 1123, 654, 0, 0, 0, 2) ||
-            pixel_like(img, 1124, 654, 0, 0, 0, 2) ||
-            pixel_like(img, 1125, 654, 0, 0, 0, 2)
+            pixel_like(img, 1123, 650, 0, 0, 0, 2) ||
+            pixel_like(img, 1124, 650, 0, 0, 0, 2) ||
+            pixel_like(img, 1125, 650, 0, 0, 0, 2)
         ) || (
             pixel_like(img, 879, 663, 0, 0, 0, 2) ||
             pixel_like(img, 880, 663, 0, 0, 0, 2) ||
@@ -251,9 +251,9 @@ pub fn task_ended(img: Frame) -> Result<bool> {
 pub fn task_started(img: Frame) -> Result<bool> {
     let img = &*k!(img);
     Ok(
-        pixel_like(img, 115, 690, 143, 209, 158, 5) &&
+        pixel_like(img, 133, 690, 143, 209, 158, 5) &&
         pixel_like(img, 225, 690, 143, 209, 158, 5) &&
-        !pixel_like(img, 115, 695, 143, 209, 158, 5)
+        !pixel_like(img, 133, 695, 143, 209, 158, 5)
     )
 }
 
@@ -398,6 +398,18 @@ fn run_combo(combo_str: &str, pad: &Mutex<Gamepad>, pause: &Mutex<bool>) {
     }
 }
 
+fn lb_tap(pad: &Mutex<Gamepad>, button: XButtons, num: f64) {
+    if num > 0. {
+        k!(pad).press(LB, 0.1);
+        k!(pad).click(button, 0.1, 0.1);
+        k!(pad).release(LB, (num - 0.3).max(0.1));
+    } else {
+        k!(pad).press(LB, MIN_TAP);
+        k!(pad).click(button, MIN_TAP, MIN_TAP);
+        k!(pad).release(LB, MIN_TAP);
+    }
+}
+
 fn combo_step(pad: &Mutex<Gamepad>, ch: &str, num: f64) {
     match ch {
         "j" => for _ in 0..(num as i32) { k!(pad).click(LS, 0.1, 1.1) },
@@ -420,31 +432,19 @@ fn combo_step(pad: &Mutex<Gamepad>, ch: &str, num: f64) {
             k!(pad).lstick(10000, 0, num.max(0.1));
             k!(pad).lstick(0, 0, 0.);
         }
-        "q" => {
-            k!(pad).press(LB, 0.1);
-            k!(pad).click(Y, 0.1, 0.1);
-            k!(pad).release(LB, (num - 0.3).max(0.1));
-        }
+        "q" => lb_tap(pad, Y, num),
         "Q" => {
             k!(pad).press(LB, 0.1);
             k!(pad).click(Y, 0.6, 0.1);
             k!(pad).release(LB, (num - 0.8).max(0.1));
         }
-        "e" => {
-            k!(pad).press(LB, 0.1);
-            k!(pad).click(X, 0.1, 0.1);
-            k!(pad).release(LB, (num - 0.3).max(0.1));
-        }
+        "e" => lb_tap(pad, X, num),
         "E" => {
             k!(pad).press(LB, 0.1);
             k!(pad).click(X, 0.6, 0.1);
             k!(pad).release(LB, (num - 0.8).max(0.1));
         }
-        "z" => {
-            k!(pad).press(LB, 0.1);
-            k!(pad).click(B, 0.1, 0.1);
-            k!(pad).release(LB, (num - 0.3).max(0.1));
-        }
+        "z" => lb_tap(pad, B, num),
         "p" => { sleep(num); }
         _ => {}
     }

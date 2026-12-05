@@ -104,14 +104,14 @@ const COUNTER_COOLDOWN: f64 = 1.0;
 
 fn dodge_action() -> crate::audio::Action {
     Arc::new(|pad| {
-        k!(pad).click(RB, 0.0334, 0.0334);
+        k!(pad).click(RB, MIN_TAP, MIN_TAP);
         k!(pad).click(RB, 0.2, 0.);
     })
 }
 
 fn counter_action() -> crate::audio::Action {
     Arc::new(|pad| {
-        k!(pad).click(X, 0.0334, 0.0334);
+        k!(pad).click(X, MIN_TAP, MIN_TAP);
         k!(pad).click(X, 0.2, 0.);
     })
 }
@@ -662,5 +662,5 @@ pub fn setup_engine(
         wait_loading(&v)
     });
     engine.register_fn("find_treasure", |img: Frame| -> Array { find_treasure(&k!(img)) });
-    k!(pad).click(LB, 0.0334, 0.);
+    k!(pad).click(LB, MIN_TAP, 0.);
 }

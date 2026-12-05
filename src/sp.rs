@@ -77,5 +77,5 @@ pub fn setup_engine(
     pad: &Arc<Mutex<Gamepad>>,
     _state: &TaskState,
 ) {
-    k!(pad).click(LB, 0.0334, 0.);
+    k!(pad).click(LB, MIN_TAP, 0.);
 }

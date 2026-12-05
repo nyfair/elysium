@@ -1,5 +1,6 @@
 use anyhow::Result;
-use vigem_client::{Client, TargetId, Xbox360Wired, XButtons, XGamepad};
+use vigem_client::{Client, TargetId, Xbox360Wired, XGamepad};
+pub use vigem_client::XButtons;
 
 use crate::script_engine::sleep;
 
@@ -20,6 +21,8 @@ pub const X: XButtons = XButtons!(X);
 pub const Y: XButtons = XButtons!(Y);
 pub const LT: XButtons = XButtons { raw: 0x0888 };
 pub const RT: XButtons = XButtons { raw: 0x1888 };
+
+pub const MIN_TAP: f64 = 0.0334;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Button {
