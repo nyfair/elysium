@@ -13,11 +13,12 @@ fn task_ended(img) {
 }
 
 fn check() {
-    let f = find_line(shot(), 409, 72, 250, 15, 0, 0, 0, 0, true, true, true, 70, 248);
-    if f[1] > 77 {
-        return 1
-    } else if f[1] > 71 {
+    let img = shot();
+    let f = find_line(img, 409, 75, 250, 1, 0, 0, 0, 0, true, false, true, 30, 248);
+    if pixel_equal(img, 413, 81, 0, 0, 0) {
         return 2
+    } else if f[1] > 0 {
+        return 1
     }
     return 0
 }
@@ -35,7 +36,7 @@ while !task_started(shot()) { wait(0.2); }
 
 rstick(20000, 0);
 lstick(0, 10000, 0.35);
-rstick(0, 0, 2.7);
+rstick(0, 0, 2.0);
 lstick();
 print("push device");
 for i in 0..3 {
@@ -49,7 +50,7 @@ switch TURN {
     2 => run_combo("q3e1e1e1e1e1e1e1e1"),
     3 => {
         run_combo("q3");
-        click(X, 6.5, 0.1);
+        click(X, 6.0, 0.1);
     },
 }
 loop {
