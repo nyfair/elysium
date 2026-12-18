@@ -39,7 +39,7 @@ pub fn launch(args: &Args) -> Result<()> {
     let ocr = Ocr::global().context("无法初始化 OCR 引擎")?;
     let (x, y) = vision.get_dimension();
     log!("启动器画面: {}x{}", x, y);
-    let (button_x, button_y) = ((x as f32 * 0.74) as u32, (y as f32 * 0.8) as u32);
+    let (button_x, button_y) = ((x as f32 * 0.77) as u32, (y as f32 * 0.84) as u32);
     loop {
         let mut img = vision.shot()?;
         let mut lines = ocr.recognize_roi(&img, (button_x, button_y, x, y), false)?;
@@ -382,10 +382,10 @@ fn teleport(
 fn wait_loading(vision: &Vision) -> bool {
     for _ in 0..200 {
         let img = vision.shot().unwrap();
-        if pixel_like(&img, 32, 134, 255, 255, 255, 15) &&
+        if pixel_like(&img, 32, 158, 255, 255, 255, 15) &&
             pixel_like(&img, 902, 37, 255, 255, 255, 15) &&
             pixel_like(&img, 1182, 37, 255, 255, 255, 15) &&
-            !pixel_like(&img, 26, 134, 255, 255, 255, 15) {
+            !pixel_like(&img, 26, 148, 255, 255, 255, 15) {
             return true
         }
         sleep(0.1);

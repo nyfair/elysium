@@ -157,6 +157,18 @@
         },
         "PlayerViewTagArray": ["输出", "即瞬环合", "主力输出", "输出增益"]
       },
+      "1044": {
+        "ItemIconBig": {
+          "AssetPathName": "player_044"
+        },
+        "ItemName": {
+          "SourceString": "绘莉"
+        },
+        "ElementData": {
+          "CharacterElementType": "咒"
+        },
+        "PlayerViewTagArray": ["生存", "即瞬环合", "治疗", "输出增益"]
+      },
       "1051": {
         "ItemIconBig": {
           "AssetPathName": "player_009"
@@ -298,6 +310,18 @@
         },
         "ElementData": {
           "CharacterElementType": "光"
+        },
+        "PlayerViewTagArray": ["输出", "主力输出"]
+      },
+      "1078": {
+        "ItemIconBig": {
+          "AssetPathName": "player_078"
+        },
+        "ItemName": {
+          "SourceString": "妮夏"
+        },
+        "ElementData": {
+          "CharacterElementType": "魂"
         },
         "PlayerViewTagArray": ["输出", "主力输出"]
       },
