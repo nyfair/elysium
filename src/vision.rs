@@ -94,21 +94,23 @@ struct VisionHandler {
     off_y: u32,
     cw: u32,
     ch: u32,
+    continuous: bool,
     raw: Vec<u8>,
 }
 
 impl GraphicsCaptureApiHandler for VisionHandler {
-    type Flags = (i32, i32, i32, i32);
+    type Flags = (i32, i32, i32, i32, u32);
     type Error = Box<dyn std::error::Error + Send + Sync>;
 
-    fn new(ctx: windows_capture::capture::Context<(i32, i32, i32, i32)>) -> Result<Self, Self::Error> {
-        let (off_x, off_y, cw, ch) = ctx.flags;
+    fn new(ctx: windows_capture::capture::Context<Self::Flags>) -> Result<Self, Self::Error> {
+        let (off_x, off_y, cw, ch, continuous) = ctx.flags;
         Ok(Self {
             epoch: EPOCH.load(Ordering::SeqCst),
             off_x: off_x.max(0) as u32,
             off_y: off_y.max(0) as u32,
             cw: cw.max(0) as u32,
             ch: ch.max(0) as u32,
+            continuous: continuous != 0,
             raw: Vec::new(),
         })
     }
@@ -122,7 +124,7 @@ impl GraphicsCaptureApiHandler for VisionHandler {
             control.stop();
             return Ok(());
         }
-        if SHOT_TRIGGER.swap(false, Ordering::AcqRel) {
+        if self.continuous || SHOT_TRIGGER.swap(false, Ordering::AcqRel) {
             let fb = frame.buffer()?;
             let w = fb.width();
             let h = fb.height();
@@ -188,6 +190,14 @@ pub fn activate_window(window: &Window, show: bool) {
 
 impl Vision {
     pub fn start(window: Window) -> Result<Self> {
+        Self::start_inner(window, false)
+    }
+
+    pub fn start_launcher(window: Window) -> Result<Self> {
+        Self::start_inner(window, true)
+    }
+
+    fn start_inner(window: Window, continuous: bool) -> Result<Self> {
         EPOCH.fetch_add(1, Ordering::SeqCst);
         let hwnd = window.as_raw_hwnd();
         let mut client_rect = RECT::default();
@@ -222,7 +232,7 @@ impl Vision {
             MinimumUpdateIntervalSettings::Default,
             DirtyRegionSettings::Default,
             ColorFormat::Rgba8,
-            (off_x as i32, off_y as i32, cw as i32, ch as i32),
+            (off_x as i32, off_y as i32, cw as i32, ch as i32, continuous as u32),
         );
         thread::Builder::new()
             .name("capture".into())

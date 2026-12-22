@@ -26,10 +26,10 @@ loop {
 for i in 0..3 { click(A, 0.1, 0.3); }
 loop {
     let img = shot();
-    if (pixel_like(img, 32, 134, 255, 255, 255, 15) &&
+    if (pixel_like(img, 32, 158, 255, 255, 255, 15) &&
         pixel_like(img, 902, 37, 255, 255, 255, 15) &&
         pixel_like(img, 1182, 37, 255, 255, 255, 15) &&
-        !pixel_like(img, 26, 134, 255, 255, 255, 15)) {
+        !pixel_like(img, 26, 148, 255, 255, 255, 15)) {
         break
     }
     let t = ocr(img, 523, 66, 235, 90);

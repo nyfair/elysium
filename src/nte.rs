@@ -35,7 +35,7 @@ pub fn launch(args: &Args) -> Result<()> {
     crate::vision::activate_window(&window, false);
     std::thread::sleep(std::time::Duration::from_millis(500));
 
-    let vision = Vision::start(window)?;
+    let vision = Vision::start_launcher(window)?;
     let ocr = Ocr::global().context("无法初始化 OCR 引擎")?;
     let (x, y) = vision.get_dimension();
     log!("启动器画面: {}x{}", x, y);
@@ -45,6 +45,10 @@ pub fn launch(args: &Args) -> Result<()> {
         let mut lines = ocr.recognize_roi(&img, (button_x, button_y, x, y), false)?;
         let mut text = lines.iter().map(|l| l.text.trim()).collect::<Vec<_>>().join("\n");
         log!("{}", text);
+        if lines.is_empty() {
+            std::thread::sleep(std::time::Duration::from_millis(500));
+            continue
+        }
         let px = button_x as f32 + lines[0].x + lines[0].w / 2.;
         let py = button_y as f32 + lines[0].y + lines[0].h / 2.;
         if lines[0].text.contains("开始游戏") {
@@ -61,6 +65,8 @@ pub fn launch(args: &Args) -> Result<()> {
                 text = lines.iter().map(|l| l.text.trim()).collect::<Vec<_>>().join("\n");
                 if text.is_empty() { break }
                 log!("{}", text);
+                let buttons = ocr.recognize_roi(&img, (button_x, button_y, x, y), false)?;
+                if buttons.iter().any(|l| l.text.contains("开始游戏")) { break }
             }
         }
         std::thread::sleep(std::time::Duration::from_millis(500));

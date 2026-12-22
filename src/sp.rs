@@ -31,7 +31,7 @@ pub fn launch(args: &Args) -> Result<()> {
     crate::vision::activate_window(&window, false);
     std::thread::sleep(std::time::Duration::from_millis(500));
 
-    let vision = Vision::start(window)?;
+    let vision = Vision::start_launcher(window)?;
     let ocr = Ocr::global().context("无法初始化 OCR 引擎")?;
     let (x, y) = vision.get_dimension();
     log!("启动器画面: {}x{}", x, y);
@@ -41,6 +41,10 @@ pub fn launch(args: &Args) -> Result<()> {
         let mut lines = ocr.recognize_roi(&img, roi, false)?;
         let mut text = lines.iter().map(|l| l.text.trim()).collect::<Vec<_>>().join("\n");
         log!("{}", text);
+        if lines.is_empty() {
+            std::thread::sleep(std::time::Duration::from_millis(500));
+            continue
+        }
         let px = roi.0 as f32 + lines[0].x + lines[0].w / 2.;
         let py = roi.1 as f32 + lines[0].y + lines[0].h / 2.;
         if lines[0].text.contains("开始游戏") {
